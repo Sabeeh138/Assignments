@@ -1,0 +1,192 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "kettle-raw-client",
+          "version": "1.0"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "capabilities": {
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": false,
+            "subscribe": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "wandering-kettle",
+          "version": ""
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    },
+    "response": null
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "tools": [
+          {
+            "description": "Search by meaning. Returns the closest caf\u00e9 sections with source and text.",
+            "inputSchema": {
+              "properties": {
+                "query": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "title": "Query",
+                  "type": "string"
+                },
+                "top_k": {
+                  "default": 3,
+                  "maximum": 5,
+                  "minimum": 1,
+                  "title": "Top K",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object",
+              "title": "searchArguments"
+            },
+            "name": "search",
+            "outputSchema": {
+              "properties": {
+                "result": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Result",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "type": "object",
+              "title": "searchOutput"
+            }
+          },
+          {
+            "description": "List the exact file names available in the caf\u00e9 knowledge base.",
+            "inputSchema": {
+              "properties": {},
+              "type": "object",
+              "title": "list_documentsArguments"
+            },
+            "name": "list_documents",
+            "outputSchema": {
+              "properties": {
+                "result": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Result",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "type": "object",
+              "title": "list_documentsOutput"
+            }
+          },
+          {
+            "description": "Read a full document by exact filename, often found by a prior search.",
+            "inputSchema": {
+              "properties": {
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object",
+              "title": "get_documentArguments"
+            },
+            "name": "get_document",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "title": "get_documentDictOutput"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search",
+        "arguments": {
+          "query": "dog on terrace",
+          "top_k": 1
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"id\": \"faq.txt#ANIMALS\",\n  \"section\": \"ANIMALS\",\n  \"source\": \"faq.txt\",\n  \"distance\": 0.1356,\n  \"text\": \"The Wandering Kettle - Questions We Get Asked\\nANIMALS\\n\\nDogs are welcome on the small terrace at the top of the stairs, but not\\ninside the room itself. There is a water bowl by the terrace door. Assistance\\nanimals are welcome anywhere.\"\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "result": [
+            {
+              "id": "faq.txt#ANIMALS",
+              "section": "ANIMALS",
+              "source": "faq.txt",
+              "distance": 0.1356,
+              "text": "The Wandering Kettle - Questions We Get Asked\nANIMALS\n\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. There is a water bowl by the terrace door. Assistance\nanimals are welcome anywhere."
+            }
+          ]
+        }
+      }
+    }
+  }
+]

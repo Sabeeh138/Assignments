@@ -1,0 +1,23 @@
+{
+  "protocol": "2025-11-25",
+  "server": "wandering-kettle",
+  "tools": [
+    "search",
+    "list_documents",
+    "get_document"
+  ],
+  "tool": "search",
+  "arguments": {
+    "query": "dog on terrace",
+    "top_k": 1
+  },
+  "result": [
+    {
+      "id": "faq.txt#ANIMALS",
+      "source": "faq.txt",
+      "section": "ANIMALS",
+      "distance": 0.1356,
+      "text": "The Wandering Kettle - Questions We Get Asked\nANIMALS\n\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. There is a water bowl by the terrace door. Assistance\nanimals are welcome anywhere."
+    }
+  ]
+}

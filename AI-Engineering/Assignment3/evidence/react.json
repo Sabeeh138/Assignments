@@ -1,0 +1,215 @@
+{
+  "model": "qwen2.5-1.5b",
+  "mode": "react",
+  "runs": [
+    {
+      "question": "I'm planning to visit the caf\u00e9 with my cat. Can I sit outside, what food options are available, and are there any allergy considerations I should know about?",
+      "answer": "The retrieved policy does not confirm whether pet cats are allowed on the terrace. Example menu items include Roasted vegetable and hummus - $5.60. Rice porridge with pickled plum - $5.00. Mushroom toast with thyme - $6.60. Allergy considerations. Almond croissants are made with almond paste and are handled on the same surface as the other pastries. If a nut allergy is severe, we cannot promise that any item from the pastry case is free of traces. Everything is handled near everything else, so we cannot describe any item as free from traces of the things listed above.",
+      "sources": [
+        "faq.txt",
+        "menu_food.txt",
+        "allergens.txt",
+        "staff_handbook.txt"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "decision": {
+            "action": "tool",
+            "name": "search",
+            "arguments": {
+              "query": "Outdoor terrace policy for pet cats. The pet and assistance-animal rules are in faq.txt"
+            }
+          },
+          "topic": "Outdoor terrace policy for pet cats. The pet and assistance-animal rules are in faq.txt.",
+          "evidence_gap": "The retrieved policy does not confirm whether pet cats are allowed on the terrace.",
+          "observation": {
+            "id": "E1",
+            "data": [
+              {
+                "id": "faq.txt#ANIMALS",
+                "source": "faq.txt",
+                "section": "ANIMALS",
+                "distance": 0.1622,
+                "text": "The Wandering Kettle - Questions We Get Asked\nANIMALS\n\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. There is a water bowl by the terrace door. Assistance\nanimals are welcome anywhere."
+              },
+              {
+                "id": "faq.txt#DO YOU TAKE RESERVATIONS?",
+                "source": "faq.txt",
+                "section": "DO YOU TAKE RESERVATIONS?",
+                "distance": 0.1952,
+                "text": "The Wandering Kettle - Questions We Get Asked\nDO YOU TAKE RESERVATIONS?\n\nNot for one or two people. For groups of five or more, send a message the day\nbefore and we will hold the long table by the window."
+              },
+              {
+                "id": "faq.txt#CAN I STAY AND WORK?",
+                "section": "CAN I STAY AND WORK?",
+                "source": "faq.txt",
+                "distance": 0.2094,
+                "text": "The Wandering Kettle - Questions We Get Asked\nCAN I STAY AND WORK?\n\nYes, on most days. We ask for one order every ninety minutes, and we ask you\nto move to a smaller table if the room fills up. On Friday and Saturday after\nsix in the evening we put the laptops away and the room becomes a place for\nconversation instead."
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "decision": {
+            "action": "tool",
+            "name": "search",
+            "arguments": {
+              "query": "Food options on the menu, including meals and sandwiches. See menu_food.txt."
+            }
+          },
+          "topic": "Food options on the menu, including meals and sandwiches. See menu_food.txt.",
+          "observation": {
+            "id": "E2",
+            "data": [
+              {
+                "id": "menu_food.txt#SANDWICHES",
+                "section": "SANDWICHES",
+                "source": "menu_food.txt",
+                "distance": 0.1547,
+                "text": "The Wandering Kettle - Food Menu\nSANDWICHES\n\nHam and comte on baguette - $5.80\nRoasted vegetable and hummus - $5.60\nEgg salad on milk bread - $4.90\nTuna and cucumber - $5.40\n\nSandwiches are made to order and take about eight minutes. If you are in a\nhurry, tell the person at the register and they will suggest something from\nthe pastry case instead."
+              },
+              {
+                "id": "menu_food.txt#ALL DAY PLATES",
+                "section": "ALL DAY PLATES",
+                "source": "menu_food.txt",
+                "distance": 0.1752,
+                "text": "The Wandering Kettle - Food Menu\nALL DAY PLATES\n\nSoft scrambled eggs on sourdough - $6.20\nMushroom toast with thyme - $6.60\nSoup of the day with bread - $5.40\nRice porridge with pickled plum - $5.00\n\nThe soup changes daily and is written on the small slate by the register. On\nMondays it is almost always root vegetable. The kitchen stops taking plate\norders thirty minutes before closing, so arrive earlier if you are hungry."
+              },
+              {
+                "id": "allergens.txt#WITHOUT ANIMAL PRODUCTS",
+                "source": "allergens.txt",
+                "section": "WITHOUT ANIMAL PRODUCTS",
+                "distance": 0.1779,
+                "text": "The Wandering Kettle - Ingredients and Dietary Notes\nWITHOUT ANIMAL PRODUCTS\n\nFully plant based at the moment: the roasted vegetable and hummus sandwich,\nthe mushroom toast if we leave off the butter, the rice porridge, and the\nyuzu soda. Most days the soup is as well, but not always."
+              }
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "decision": {
+            "action": "tool",
+            "name": "search",
+            "arguments": {
+              "query": "Allergy and cross-contact considerations, including shared surfaces. See allergens.txt."
+            }
+          },
+          "topic": "Allergy and cross-contact considerations, including shared surfaces. See allergens.txt.",
+          "observation": {
+            "id": "E3",
+            "data": [
+              {
+                "id": "allergens.txt#NUTS",
+                "source": "allergens.txt",
+                "section": "NUTS",
+                "distance": 0.1786,
+                "text": "The Wandering Kettle - Ingredients and Dietary Notes\nNUTS\n\nAlmond croissants are made with almond paste and are handled on the same\nsurface as the other pastries. If a nut allergy is severe, we cannot promise\nthat any item from the pastry case is free of traces.\n\nWe do not use peanuts anywhere in the kitchen."
+              },
+              {
+                "id": "allergens.txt#A NOTE ON THE KITCHEN",
+                "section": "A NOTE ON THE KITCHEN",
+                "source": "allergens.txt",
+                "distance": 0.2032,
+                "text": "The Wandering Kettle - Ingredients and Dietary Notes\nA NOTE ON THE KITCHEN\n\nOne preparation surface, one oven, one small sink. Everything is handled near\neverything else, so we cannot describe any item as free from traces of the\nthings listed above."
+              },
+              {
+                "id": "staff_handbook.txt#WHAT TO WEAR",
+                "source": "staff_handbook.txt",
+                "section": "WHAT TO WEAR",
+                "distance": 0.2065,
+                "text": "The Wandering Kettle - Notes for Staff\nWHAT TO WEAR\n\nWhatever you like, with an apron over it. Closed shoes, because we drop things.\nLong hair tied back when you are in the kitchen."
+              }
+            ]
+          }
+        },
+        {
+          "step": 4,
+          "decision": {
+            "action": "final",
+            "answer": "The menu offers a variety of options including Roasted vegetable and hummus for $5.60, Rice porridge with pickled plum for $5.00, and Mushroom toast with thyme for $6.60. If a nut allergy is severe, we cannot guarantee that any item from the pastry case is free of traces of nuts. Allergens are handled near other allergens, making it impossible to state an item is free of traces.",
+            "sources": [
+              "E2",
+              "E3"
+            ]
+          },
+          "rendered_excerpts": [
+            "Example menu items include Roasted vegetable and hummus - $5.60. Rice porridge with pickled plum - $5.00. Mushroom toast with thyme - $6.60.",
+            "Allergy considerations. Almond croissants are made with almond paste and are handled on the same surface as the other pastries. If a nut allergy is severe, we cannot promise that any item from the pastry case is free of traces. Everything is handled near everything else, so we cannot describe any item as free from traces of the things listed above."
+          ]
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "question": "How much is a flat white?",
+      "answer": "$4.00",
+      "sources": [
+        "menu_drinks.txt",
+        "staff_handbook.txt",
+        "menu_food.txt"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "decision": {
+            "action": "tool",
+            "name": "search",
+            "arguments": {
+              "query": "flat white price"
+            }
+          },
+          "observation": {
+            "id": "E1",
+            "data": [
+              {
+                "id": "menu_drinks.txt#ESPRESSO BAR",
+                "source": "menu_drinks.txt",
+                "section": "ESPRESSO BAR",
+                "distance": 0.1702,
+                "text": "The Wandering Kettle - Drink Menu\nESPRESSO BAR\n\nEspresso - $2.80\nAmericano - $3.20\nFlat White - $4.00\nCafe Latte - $4.20\nMocha - $4.60\n\nEvery espresso drink is pulled from our house blend, \"Harbour Fog\". We roast\nit downstairs every Tuesday morning, so Wednesday is usually the best day to\ntaste it. Espresso drinks arrive steaming in a heavy ceramic cup that keeps\nits temperature for a good twenty minutes. Ask for it over ice and we will\npour the same shot over a tall glass of cubes instead."
+              },
+              {
+                "id": "staff_handbook.txt#OPENING",
+                "source": "staff_handbook.txt",
+                "section": "OPENING",
+                "distance": 0.1938,
+                "text": "The Wandering Kettle - Notes for Staff\nOPENING\n\nArrive forty minutes before the door opens. Switch on the espresso machine\nfirst, because it needs half an hour to come up to pressure. While it heats:\ngrind a first dose and throw it away, wipe down the window bench, fill the\nwater jug, put the slate outside, and count the float in the register. The\nfloat is $300 in mixed coins and notes.\n\nCheck the grinder setting with a test shot. Aim for thirty grams out of\neighteen grams in, in about twenty eight seconds. Humidity moves this around\nmore than anything else, so expect to adjust on rainy mornings."
+              },
+              {
+                "id": "menu_food.txt#PASTRY CASE",
+                "source": "menu_food.txt",
+                "section": "PASTRY CASE",
+                "distance": 0.1978,
+                "text": "The Wandering Kettle - Food Menu\nPASTRY CASE\n\nCroissant - $2.50\nAlmond croissant - $3.20\nCinnamon roll - $3.10\nLemon poppy seed cake - $2.90\nBanana bread - $2.80\n\nPastries are delivered at seven in the morning from a bakery two streets away.\nWhatever is left after four in the afternoon is sold at half price. Almond\ncroissants usually disappear before noon on weekends.\n\nThe banana bread is the only item we bake ourselves, using fruit that has gone\ntoo soft to serve any other way."
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "decision": {
+            "action": "tool",
+            "name": "search",
+            "arguments": {
+              "query": "flat white price"
+            }
+          },
+          "error": "This call already succeeded. Read its observation or change the query."
+        },
+        {
+          "step": 3,
+          "decision": {
+            "action": "final",
+            "answer": "$4.00",
+            "sources": [
+              "E1"
+            ]
+          }
+        }
+      ],
+      "status": "answered"
+    }
+  ]
+}

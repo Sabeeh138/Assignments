@@ -1,0 +1,350 @@
+{
+  "model": "qwen2.5-1.5b",
+  "mode": "rag",
+  "runs": [
+    {
+      "question": "What time do you close on Sunday?",
+      "answer": "The Wandering Kettle closes on Sunday from 9:00 to 17:00.",
+      "sources": [
+        "hours_access.txt",
+        "faq.txt",
+        "staff_handbook.txt"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "decision": {
+            "action": "tool",
+            "name": "search",
+            "arguments": {
+              "query": "What time do you close on Sunday?"
+            }
+          },
+          "observation": {
+            "id": "E1",
+            "data": [
+              {
+                "id": "hours_access.txt#WHEN WE ARE OPEN",
+                "section": "WHEN WE ARE OPEN",
+                "source": "hours_access.txt",
+                "distance": 0.1557,
+                "text": "The Wandering Kettle - Hours and Directions\nWHEN WE ARE OPEN\n\nMonday: 8:00 to 18:00\nTuesday: 8:00 to 18:00\nWednesday: closed\nThursday: 8:00 to 20:00\nFriday: 8:00 to 22:00\nSaturday: 9:00 to 22:00\nSunday: 9:00 to 17:00\n\nWe are closed every Wednesday because that is when the roasting happens and\nthe whole ground floor smells of smoke. We also close for the first week of\nJanuary and for three days in mid August.\n\nThe last order is taken fifteen minutes before we lock the door."
+              },
+              {
+                "id": "faq.txt#CAN I STAY AND WORK?",
+                "source": "faq.txt",
+                "section": "CAN I STAY AND WORK?",
+                "distance": 0.1814,
+                "text": "The Wandering Kettle - Questions We Get Asked\nCAN I STAY AND WORK?\n\nYes, on most days. We ask for one order every ninety minutes, and we ask you\nto move to a smaller table if the room fills up. On Friday and Saturday after\nsix in the evening we put the laptops away and the room becomes a place for\nconversation instead."
+              },
+              {
+                "id": "staff_handbook.txt#SHIFTS",
+                "section": "SHIFTS",
+                "source": "staff_handbook.txt",
+                "distance": 0.1941,
+                "text": "The Wandering Kettle - Notes for Staff\nSHIFTS\n\nTwo people on the floor at all times, three on Friday and Saturday evenings.\nSwap shifts freely, but write the swap on the paper calendar in the back room\nso that nobody has to guess.\n\nBreaks are thirty minutes for a shift over five hours, taken upstairs and not\nbehind the counter."
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "decision": {
+            "action": "final",
+            "answer": "The Wandering Kettle closes on Sunday from 9:00 to 17:00.",
+            "sources": [
+              "E1"
+            ]
+          }
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "question": "How much is a flat white?",
+      "answer": "$4.00",
+      "sources": [
+        "menu_drinks.txt",
+        "staff_handbook.txt",
+        "menu_food.txt"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "decision": {
+            "action": "tool",
+            "name": "search",
+            "arguments": {
+              "query": "flat white price"
+            }
+          },
+          "observation": {
+            "id": "E1",
+            "data": [
+              {
+                "id": "menu_drinks.txt#ESPRESSO BAR",
+                "section": "ESPRESSO BAR",
+                "source": "menu_drinks.txt",
+                "distance": 0.1702,
+                "text": "The Wandering Kettle - Drink Menu\nESPRESSO BAR\n\nEspresso - $2.80\nAmericano - $3.20\nFlat White - $4.00\nCafe Latte - $4.20\nMocha - $4.60\n\nEvery espresso drink is pulled from our house blend, \"Harbour Fog\". We roast\nit downstairs every Tuesday morning, so Wednesday is usually the best day to\ntaste it. Espresso drinks arrive steaming in a heavy ceramic cup that keeps\nits temperature for a good twenty minutes. Ask for it over ice and we will\npour the same shot over a tall glass of cubes instead."
+              },
+              {
+                "id": "staff_handbook.txt#OPENING",
+                "section": "OPENING",
+                "source": "staff_handbook.txt",
+                "distance": 0.1938,
+                "text": "The Wandering Kettle - Notes for Staff\nOPENING\n\nArrive forty minutes before the door opens. Switch on the espresso machine\nfirst, because it needs half an hour to come up to pressure. While it heats:\ngrind a first dose and throw it away, wipe down the window bench, fill the\nwater jug, put the slate outside, and count the float in the register. The\nfloat is $300 in mixed coins and notes.\n\nCheck the grinder setting with a test shot. Aim for thirty grams out of\neighteen grams in, in about twenty eight seconds. Humidity moves this around\nmore than anything else, so expect to adjust on rainy mornings."
+              },
+              {
+                "id": "menu_food.txt#PASTRY CASE",
+                "source": "menu_food.txt",
+                "section": "PASTRY CASE",
+                "distance": 0.1978,
+                "text": "The Wandering Kettle - Food Menu\nPASTRY CASE\n\nCroissant - $2.50\nAlmond croissant - $3.20\nCinnamon roll - $3.10\nLemon poppy seed cake - $2.90\nBanana bread - $2.80\n\nPastries are delivered at seven in the morning from a bakery two streets away.\nWhatever is left after four in the afternoon is sold at half price. Almond\ncroissants usually disappear before noon on weekends.\n\nThe banana bread is the only item we bake ourselves, using fruit that has gone\ntoo soft to serve any other way."
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "decision": {
+            "action": "final",
+            "answer": "$4.00",
+            "sources": [
+              "E1"
+            ]
+          }
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "question": "Can I bring my dog to the caf\u00e9?",
+      "answer": "Dogs are welcome on the small terrace at the top of the stairs, but not inside the room itself.",
+      "sources": [
+        "faq.txt",
+        "menu_drinks.txt"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "decision": {
+            "action": "tool",
+            "name": "search",
+            "arguments": {
+              "query": "Can I bring my dog to the caf\u00e9?"
+            }
+          },
+          "observation": {
+            "id": "E1",
+            "data": [
+              {
+                "id": "faq.txt#ANIMALS",
+                "section": "ANIMALS",
+                "source": "faq.txt",
+                "distance": 0.1859,
+                "text": "The Wandering Kettle - Questions We Get Asked\nANIMALS\n\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. There is a water bowl by the terrace door. Assistance\nanimals are welcome anywhere."
+              },
+              {
+                "id": "menu_drinks.txt#BREWED COFFEE",
+                "source": "menu_drinks.txt",
+                "section": "BREWED COFFEE",
+                "distance": 0.2005,
+                "text": "The Wandering Kettle - Drink Menu\nBREWED COFFEE\n\nPour-over, single origin, rotates weekly - $4.40\nCold brew, steeped eighteen hours - $4.00\nRefill of the day's brewed coffee - $1.00\n\nThe single origin changes every Monday. In winter we lean toward Guatemalan\nbeans with a heavier body; in summer we pour something brighter from Ethiopia.\nAsk the barista what is open right now and they will offer you a small taste\nbefore you commit to a cup."
+              },
+              {
+                "id": "faq.txt#TAKEAWAY",
+                "section": "TAKEAWAY",
+                "source": "faq.txt",
+                "distance": 0.2049,
+                "text": "The Wandering Kettle - Questions We Get Asked\nTAKEAWAY\n\nEverything on the drink menu can go in a paper cup. Bring your own container\nand we take 50 cents off. We stopped offering plastic lids in 2023."
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "decision": {
+            "action": "final",
+            "answer": "Dogs are welcome on the small terrace at the top of the stairs, but not inside the room itself.",
+            "sources": [
+              "E1"
+            ]
+          }
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "question": "Where can I find the Wi-Fi password?",
+      "answer": "The network is called kettle-guest and the password is printed on the back of the paper coaster under your cup. It changes every month.",
+      "sources": [
+        "faq.txt",
+        "staff_handbook.txt",
+        "allergens.txt"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "decision": {
+            "action": "tool",
+            "name": "search",
+            "arguments": {
+              "query": "Wi-Fi password"
+            }
+          },
+          "observation": {
+            "id": "E1",
+            "data": [
+              {
+                "id": "faq.txt#IS THERE WIRELESS INTERNET?",
+                "section": "IS THERE WIRELESS INTERNET?",
+                "source": "faq.txt",
+                "distance": 0.1467,
+                "text": "The Wandering Kettle - Questions We Get Asked\nIS THERE WIRELESS INTERNET?\n\nYes. The network is called kettle-guest and the password is printed on the\nback of the paper coaster under your cup. It changes every month."
+              },
+              {
+                "id": "staff_handbook.txt#WHAT TO WEAR",
+                "source": "staff_handbook.txt",
+                "section": "WHAT TO WEAR",
+                "distance": 0.2034,
+                "text": "The Wandering Kettle - Notes for Staff\nWHAT TO WEAR\n\nWhatever you like, with an apron over it. Closed shoes, because we drop things.\nLong hair tied back when you are in the kitchen."
+              },
+              {
+                "id": "allergens.txt#PLEASE TELL US",
+                "section": "PLEASE TELL US",
+                "source": "allergens.txt",
+                "distance": 0.2142,
+                "text": "The Wandering Kettle - Ingredients and Dietary Notes\nPLEASE TELL US\n\nTell the person at the register before you order. The kitchen is small and we\nwould rather adjust a dish than apologise for one."
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "decision": {
+            "action": "final",
+            "answer": "The network is called kettle-guest and the password is printed on the back of the paper coaster under your cup. It changes every month.",
+            "sources": [
+              "E1"
+            ]
+          }
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "question": "What plant-based food options are available?",
+      "answer": "The roasted vegetable and hummus sandwich, the mushroom toast if we leave off the butter, the rice porridge, and the yuzu soda are available as plant-based food options.",
+      "sources": [
+        "allergens.txt",
+        "menu_food.txt"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "decision": {
+            "action": "tool",
+            "name": "search",
+            "arguments": {
+              "query": "plant-based food options"
+            }
+          },
+          "observation": {
+            "id": "E1",
+            "data": [
+              {
+                "id": "allergens.txt#WITHOUT ANIMAL PRODUCTS",
+                "source": "allergens.txt",
+                "section": "WITHOUT ANIMAL PRODUCTS",
+                "distance": 0.1515,
+                "text": "The Wandering Kettle - Ingredients and Dietary Notes\nWITHOUT ANIMAL PRODUCTS\n\nFully plant based at the moment: the roasted vegetable and hummus sandwich,\nthe mushroom toast if we leave off the butter, the rice porridge, and the\nyuzu soda. Most days the soup is as well, but not always."
+              },
+              {
+                "id": "menu_food.txt#ALL DAY PLATES",
+                "source": "menu_food.txt",
+                "section": "ALL DAY PLATES",
+                "distance": 0.1696,
+                "text": "The Wandering Kettle - Food Menu\nALL DAY PLATES\n\nSoft scrambled eggs on sourdough - $6.20\nMushroom toast with thyme - $6.60\nSoup of the day with bread - $5.40\nRice porridge with pickled plum - $5.00\n\nThe soup changes daily and is written on the small slate by the register. On\nMondays it is almost always root vegetable. The kitchen stops taking plate\norders thirty minutes before closing, so arrive earlier if you are hungry."
+              },
+              {
+                "id": "allergens.txt#WITHOUT MILK",
+                "source": "allergens.txt",
+                "section": "WITHOUT MILK",
+                "distance": 0.1778,
+                "text": "The Wandering Kettle - Ingredients and Dietary Notes\nWITHOUT MILK\n\nOat milk and soy milk are both available at no extra charge, and every\nespresso drink can be made with either. The thick drinking chocolate is made\nwith dairy and cannot be changed, because the recipe depends on it.\n\nThe banana bread and the lemon poppy seed cake both contain butter. The\nroasted vegetable sandwich and the rice porridge contain no dairy at all."
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "decision": {
+            "action": "final",
+            "answer": "The roasted vegetable and hummus sandwich, the mushroom toast if we leave off the butter, the rice porridge, and the yuzu soda are available as plant-based food options.",
+            "sources": [
+              "E1"
+            ]
+          }
+        }
+      ],
+      "status": "answered"
+    },
+    {
+      "question": "Do you sell electronic gift cards?",
+      "answer": "No, we do not sell electronic gift cards.",
+      "sources": [
+        "faq.txt"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "decision": {
+            "action": "tool",
+            "name": "search",
+            "arguments": {
+              "query": "Do you sell electronic gift cards?"
+            }
+          },
+          "observation": {
+            "id": "E1",
+            "data": [
+              {
+                "id": "faq.txt#PAYMENT",
+                "section": "PAYMENT",
+                "source": "faq.txt",
+                "distance": 0.1933,
+                "text": "The Wandering Kettle - Questions We Get Asked\nPAYMENT\n\nCash, all the usual contactless cards, and the two common QR payment apps.\nWe do not accept cheques or foreign currency. There is no minimum spend for\ncard payment and we do not add a service charge."
+              },
+              {
+                "id": "faq.txt#IS THERE WIRELESS INTERNET?",
+                "source": "faq.txt",
+                "section": "IS THERE WIRELESS INTERNET?",
+                "distance": 0.2024,
+                "text": "The Wandering Kettle - Questions We Get Asked\nIS THERE WIRELESS INTERNET?\n\nYes. The network is called kettle-guest and the password is printed on the\nback of the paper coaster under your cup. It changes every month."
+              },
+              {
+                "id": "faq.txt#DO YOU TAKE RESERVATIONS?",
+                "section": "DO YOU TAKE RESERVATIONS?",
+                "source": "faq.txt",
+                "distance": 0.204,
+                "text": "The Wandering Kettle - Questions We Get Asked\nDO YOU TAKE RESERVATIONS?\n\nNot for one or two people. For groups of five or more, send a message the day\nbefore and we will hold the long table by the window."
+              }
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "decision": {
+            "action": "final",
+            "answer": "No, we do not sell electronic gift cards.",
+            "sources": [
+              "E1"
+            ]
+          }
+        }
+      ],
+      "status": "answered"
+    }
+  ]
+}
